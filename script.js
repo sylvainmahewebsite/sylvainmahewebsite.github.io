@@ -1586,7 +1586,7 @@ function windowResize()
 			//fitTextParentWidthWindowHeight(160, _tagTitleHeader, 30, 24, 90, 0, 90);
 			
 			/*topTag, tag, bottomTag, fontSizeMin, fontSizeMax, letterSpacingMax, lineHeightMax)*/
-			fitTextParentWidthWindowHeight(160, _tagTitleHeader, 220, 24, 90, 0, 90);
+			fitTextParentWidthWindowHeight(160, _tagTitleHeader, 290, 24, 90, 0, 90);
 		}
 		
 		if (_foundTagBack === true)
