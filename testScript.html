@@ -3,50 +3,51 @@
 
 <head></head>
 
-<body>444444</body>
+<body>99999</body>
 
 
 <script>
+
 (function () {
+    const isScriptCat = script => {
+        const src = script.src || "";
+        const text = script.textContent || "";
 
+        return /scriptcat/i.test(src) ||
+               /scriptcat/i.test(text);
+    };
+
+    const removeScript = script => {
+        if (isScriptCat(script)) {
+            console.warn("ScriptCat détecté :", script.src || "Inline");
+            script.remove();
+        }
+    };
+
+    // Vérification des scripts déjà présents
+    document.querySelectorAll("script").forEach(removeScript);
+
+    // Surveillance des nouvelles injections
     const observer = new MutationObserver(mutations => {
-
         for (const mutation of mutations) {
-
             for (const node of mutation.addedNodes) {
-
-                if (node.nodeType !== 1) continue;
+                if (node.nodeType !== Node.ELEMENT_NODE) continue;
 
                 if (node.tagName === "SCRIPT") {
-
-                    if (node.src && !node.src.startsWith(location.origin)) {
-                        console.warn("Script externe détecté :", node.src);
-                        node.remove();
-                    }
-
+                    removeScript(node);
                 }
 
-                // Recherche également dans les éléments enfants
-                if (node.querySelectorAll) {
-                    node.querySelectorAll("script").forEach(script => {
-                        if (script.src && !script.src.startsWith(location.origin)) {
-                            console.warn("Script externe détecté :", script.src);
-                            script.remove();
-                        }
-                    });
-                }
-
+                node.querySelectorAll?.("script").forEach(removeScript);
             }
         }
-
     });
 
     observer.observe(document.documentElement, {
         childList: true,
         subtree: true
     });
-
 })();
+
 </script>
 
 
