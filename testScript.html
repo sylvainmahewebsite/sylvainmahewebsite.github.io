@@ -3,27 +3,50 @@
 
 <head></head>
 
-<body>12345</body>
+<body>444444</body>
 
 
 <script>
-const observer = new MutationObserver(mutations => {
-    for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-            if (
-                node.nodeName === "SCRIPT" &&
-                !node.src.startsWith(location.origin)
-            ) {
-                node.remove();
+(function () {
+
+    const observer = new MutationObserver(mutations => {
+
+        for (const mutation of mutations) {
+
+            for (const node of mutation.addedNodes) {
+
+                if (node.nodeType !== 1) continue;
+
+                if (node.tagName === "SCRIPT") {
+
+                    if (node.src && !node.src.startsWith(location.origin)) {
+                        console.warn("Script externe détecté :", node.src);
+                        node.remove();
+                    }
+
+                }
+
+                // Recherche également dans les éléments enfants
+                if (node.querySelectorAll) {
+                    node.querySelectorAll("script").forEach(script => {
+                        if (script.src && !script.src.startsWith(location.origin)) {
+                            console.warn("Script externe détecté :", script.src);
+                            script.remove();
+                        }
+                    });
+                }
+
             }
         }
-    }
-});
 
-observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true
-});
+    });
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+
+})();
 </script>
 
 
