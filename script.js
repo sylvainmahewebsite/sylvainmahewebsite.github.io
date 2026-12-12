@@ -2438,7 +2438,7 @@ function interfaceAnimation()
 			//_tagResponseContact.style.opacity = 0;
 			//_tagResponseContact.style.transform = "translate(0px, 50px)";
 			
-			backgroundColorTagResponseContact = "var(--colorG)";
+			backgroundColorTagResponseContact = "var(--colorH)";
 			textContentTagResponseContact = String.fromCodePoint("8635") + " Proceed, please wait...";
 			
 			_stateResponseAnimation = 2;
@@ -2454,12 +2454,12 @@ function interfaceAnimation()
 				{
 					_tagInputContactFooter.value = "";
 					
-					backgroundColorTagResponseContact = "var(--colorH)";
+					backgroundColorTagResponseContact = "var(--colorI)";
 					textContentTagResponseContact = String.fromCodePoint("8594") + " Your email has been sent !";
 				}
 				else if (_stateResponseServer === 2)
 				{
-					backgroundColorTagResponseContact = "var(--colorI)";
+					backgroundColorTagResponseContact = "var(--colorJ)";
 					textContentTagResponseContact = String.fromCodePoint("9888") + " An error occured, please try again.";
 				}
 				

@@ -22,7 +22,7 @@
 <div id="tag-media-video">
 <div id="tag-cross-video"></div>
 <div id="tag-close-video">&#10005; CLICK TO CLOSE</div>
-<div id="tag-subtitle-video">ARTIST'S IMPRESSION - REAL PHOTOGRAPH SET IN CONTEXT</div>
+<div id="tag-subtitle-video">PHOTOGRAPHED SUBJECT - ILLUSTRATED ENVIRONMENT</div>
 <video loop playsinline><source src="video/video.mov" type="video/quicktime"/></video>
 </div>
 </div>
@@ -41,37 +41,15 @@
 <div id="tag-overmaintitle-gallery">PROGRAMMING TOOL</div>
 <div id="tag-maintitle-gallery">PALC library</div>
 
-<tag-media-gallery>
-<tag-subtitle-img-gallery>ARTIST'S IMPRESSION - REAL PHOTOGRAPH SET IN CONTEXT</tag-subtitle-img-gallery>
-<img src="image/imagePalcLibrary1.jpg"></img>
-</tag-media-gallery>
-
 <tag-subtitle1-gallery>TECHNOLOGY</tag-subtitle1-gallery>
 <tag-subtitle2-gallery>CUSTOM SOFTWARE</tag-subtitle2-gallery>
 
 <tag-paratitle-gallery>OVERVIEW</tag-paratitle-gallery>
 <tag-paragraph-gallery>PALC library is a collection of high-performance programming files for programmable arithmetic and logic controllers.</tag-paragraph-gallery>
-<tag-paragraph-gallery>This programming tool supports 8 MCU across two programmable arithmetic and logic controllers.</tag-paragraph-gallery>
-
-<tag-media-gallery>
-<tag-subtitle-img-gallery>ARTIST'S IMPRESSION - REAL PHOTOGRAPH SET IN CONTEXT</tag-subtitle-img-gallery>
-<img src="image/imagePalcLibrary2.jpg"></img>
-</tag-media-gallery>
-
-<tag-paragraph-gallery>&#8213;&#160;4 MCU compatible for PALC 20 printed circuit board.
-&#8226;&#160;ATmega48P
-&#8226;&#160;ATmega88P
-&#8226;&#160;ATmega168P
-&#8226;&#160;ATmega328P</tag-paragraph-gallery>
-<tag-paragraph-gallery>&#8213;&#160;4 MCU compatible for PALC 32 printed circuit board.
-&#8226;&#160;ATmega164P
-&#8226;&#160;ATmega324P
-&#8226;&#160;ATmega644P
-&#8226;&#160;ATmega1284P</tag-paragraph-gallery>
 
 <tag-paratitle-gallery>SOFTWARE FEATURES</tag-paratitle-gallery>
 <tag-paragraph-gallery>The PALC library is built arround the following guiding principles of software consistency, functional minimalism, software independence, programmer simplicity, user simplicity, alternative conceptualization, and hardware consistency.</tag-paragraph-gallery>
-<tag-paragraph-gallery>&#8213;&#160;The PALC library files.
+<tag-paragraph-gallery>&#8213;&#160;PALC library modules files.
 &#8226;&#160;Core, Define
 &#8226;&#160;GpioRead, GpioWrite, AnalogRead, InterruptRead, PwmRead, PwmWrite, SoundWrite
 &#8226;&#160;Timer, Delay, Period
@@ -81,38 +59,59 @@
 &#8226;&#160;UsartNetwork, UsartRs232, UsartMidi
 &#8226;&#160;SpiMax7219, SpiNrf24l01p, Spi25aa1024
 &#8226;&#160;TwiMpu6050, TwiBno055, TwiBme280, TwiAmg88</tag-paragraph-gallery>
-<tag-paragraph-gallery>The PALC library files handles complex low-level operations allowing developers to focus on their high-level applications.</tag-paragraph-gallery>
+<tag-paragraph-gallery>The PALC library modules files handles complex low-level operations allowing developers to focus on their high-level applications.</tag-paragraph-gallery>
+
+<tag-tinyline-gallery></tag-tinyline-gallery>
+
+<tag-paragraph-gallery>&#8213;&#160;PALC library supports 8 MCUs.
+&#8226;&#160;ATmega48P
+&#8226;&#160;ATmega88P
+&#8226;&#160;ATmega168P
+&#8226;&#160;ATmega328P
+&#8226;&#160;ATmega164P
+&#8226;&#160;ATmega324P
+&#8226;&#160;ATmega644P
+&#8226;&#160;ATmega1284P</tag-paragraph-gallery>
+
+<tag-tinyline-gallery></tag-tinyline-gallery>
+
+<tag-paragraph-gallery>Custom library download.</tag-paragraph-gallery>
 
 <tag-subtitle2-gallery>&#8600; palcLibrary.zip</tag-subtitle2-gallery>
 <tag-center-gallery>
-<tag-button-gallery href="download/palcLibrary.zip" data-type="download"><tag-button-point-gallery>&#8226;</tag-button-point-gallery>SOFTWARE DOWNLOAD</tag-button-gallery>
+<tag-button-gallery href="download/palcLibrary.zip" data-type="download"><tag-button-point-gallery>&#8226;</tag-button-point-gallery>LIBRARY DOWNLOAD</tag-button-gallery>
 </tag-center-gallery>
 
 <tag-paratitle-gallery>PERFORMANCE</tag-paratitle-gallery>
 <tag-paragraph-gallery>PALC library provides pre-caches register pointers implementation for high-performance low-latency logic-level input &#8213; output and analog-level input capabilities with minimal software overhead.</tag-paragraph-gallery>
 <tag-paragraph-gallery>External interrupt input allow custom user-defined functions to be triggered on rising &#8213; falling edges or both across all GPIO pins.</tag-paragraph-gallery>
 <tag-paragraph-gallery>Low-latency PWM input &#8213; output allowing multiple peripheral control at the same time across all GPIO pins. The input PWM reading resolution is 1&#8239;µs, and output PWM resolution automatically maximized according to the user-defined frequency.</tag-paragraph-gallery>
+
+<tag-tinyline-gallery></tag-tinyline-gallery>
+
 <tag-paragraph-gallery>PALC library relies on a low-level 1&#8239;µs resolution 64-bit time base, ensuring high-resolution time measurements, while an extremely long operating range without counter overflow under realistic embedded-system lifetimes. With special software design, timer runs at low frequency of 7812.5&#8239;Hz keeping the MCU stays free for other tasks.</tag-paragraph-gallery>
 <tag-paragraph-gallery>All mathematical operations requiring numerical precision are performed using 32-bit floating-point arithmetic.</tag-paragraph-gallery>
-<tag-paragraph-gallery>The filtering process supports sample-based or time-based operation, the latter ensuring consistent behaviour regardless of program execution speed, helping maintain same smoothing all the time regardless of algorithm complexity.</tag-paragraph-gallery>
 
-<tag-media-gallery>
-<tag-subtitle-img-gallery>ARTIST'S IMPRESSION - REAL PHOTOGRAPH SET IN CONTEXT</tag-subtitle-img-gallery>
-<img src="image/imagePalcLibrary3.jpg"></img>
-</tag-media-gallery>
+<tag-tinyline-gallery></tag-tinyline-gallery>
 
+<tag-paragraph-gallery>PALC library filtering process supports sample-based or time-based operation, the latter ensuring consistent behaviour regardless of program execution speed, helping maintain same smoothing all the time regardless of algorithm complexity.</tag-paragraph-gallery>
 <tag-paragraph-gallery>Automatic hysteresis convert continuous input into multiple discrete output states using separate upper and lower thresholds. This prevents unwanted fluctuation and provides stable output, enabling smooth navigation and stable selection across the entire input range.</tag-paragraph-gallery>
 <tag-paragraph-gallery>Random numbers are generated bit by bit from analog-level input noise sampling, with a pseudo-random fallback mechanism, ensuring reliable, uniform, and natural probability distribution as possible.</tag-paragraph-gallery>
-<tag-paragraph-gallery>The PALC library provides support for a wide variety of external peripherals using USART, SPI, and TWI communication protocols, combining automatic peripheral start, data acquisition, data computing, data transmission, with high performance function across easy-to-use operations. Its support convertion USART to RS232 and USART to MIDI communication protocols.</tag-paragraph-gallery>
+
+<tag-tinyline-gallery></tag-tinyline-gallery>
+
+<tag-paragraph-gallery>PALC library provides support for a wide variety of external peripherals using USART, SPI, and TWI communication protocols, combining automatic peripheral start, data acquisition, data computing, data transmission, with high performance function across easy-to-use operations. Its support convertion USART to RS232 and USART to MIDI communication protocols.</tag-paragraph-gallery>
 <tag-paragraph-gallery>Dedicated drivers handle communication to MAX7219 diplays, nRF24l01+ wireless, 25AA1024 memory, and several sensors such as the MPU-6050, BNO055, BME280, and AMG88, while dedicated peripheral data processing.</tag-paragraph-gallery>
 <tag-paragraph-gallery>The sound output support custom melody generation and asynchonous playback, enabling audio feedback to enhance the user experience and improve human-machine interaction.</tag-paragraph-gallery>
+
+<tag-tinyline-gallery></tag-tinyline-gallery>
+
 <tag-paragraph-gallery>PALC library allows store, retrieve, and manage persistent applications data into built-in EEPROM memory.</tag-paragraph-gallery>
 
 <tag-paratitle-gallery>RESULTS</tag-paratitle-gallery>
 <tag-paragraph-gallery>By integrating hardware management, data processing, communication protocols, sensor drivers into a unified files collection, PALC library significantly reduces the amount of work required in embedded projects.</tag-paragraph-gallery>
 <tag-paragraph-gallery>Its modular architecture allows developers to use only the functionalities they need, helping keep applications organized, readable and easier to maintain.</tag-paragraph-gallery>
-<tag-paragraph-gallery>Providing direct access to MCU ressources, PALC library enables precise control and efficient execution of embedded applications.</tag-paragraph-gallery>
-<tag-paragraph-gallery>PALC library aims to make embedded development more accessible, efficient and flexible by bringing essential hardware and software capabilities together in a single library.</tag-paragraph-gallery>
+<tag-paragraph-gallery>PALC library aims to make embedded development more easy and accessible, enables precise control and efficient execution, with flexibility and modularity capabilities together in a single library.</tag-paragraph-gallery>
 
 <tag-subtitle1-gallery>CONTACT ME FOR MORE TECHNICAL INSIGHTS & DISCUSSION</tag-subtitle1-gallery>
 
@@ -120,15 +119,6 @@
 
 <div id="tag-exploretitle-gallery">Explore more &#8595;</div>
 <div id="tag-note-gallery">(DISCOVER WHAT YOU'VE BEEN MISSING)</div>
-
-<tag-media-gallery href="pageResearchAndExperiment.html">
-<tag-overtitle-img-gallery>LABORATORY
-R&E</tag-overtitle-img-gallery>
-<tag-point-img-gallery></tag-point-img-gallery>
-<tag-title-img-gallery>Research and experiment site</tag-title-img-gallery>
-<tag-subtitle-img-gallery>HARDWARE - SOFTWARE</tag-subtitle-img-gallery>
-<img src="image/imageResearchAndExperiment1.jpg"></img>
-</tag-media-gallery>
 
 <tag-media-gallery href="pageRemoteController.html">
 <tag-overtitle-img-gallery>PROTOTYPE 001
