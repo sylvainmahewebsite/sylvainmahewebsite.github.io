@@ -58,13 +58,9 @@ let _tagMediaGallery = [];
 let _tagImg = [];
 let _countTagMediaImg = 0;
 
-
-
 let _tagOverlayVideo = null;
 let _tagMediaVideo = null;
 let _tagVideo = null;
-
-
 
 let _eventScroll = 0;
 let _tagExploretitleGallery = null;
@@ -296,6 +292,17 @@ function tag()
 	
 	TAG_IMG_IN_DOCUMENT.forEach((tag, index) =>
 	{
+	    const IMAGE = new Image();
+	    
+	    //PRELOAD
+	    IMAGE.src = tag.getAttribute("src");
+	    
+	    IMAGE.decode().then(() =>
+	    {
+	        console.log(tag.getAttribute("src") + " DECODED");
+	    });
+	    
+	    //POUR LA SUITE
 		_tagImg[index] = tag;
 	});
 	
