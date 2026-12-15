@@ -299,7 +299,7 @@ function tag()
 	    
 	    IMAGE.decode().then(() =>
 	    {
-	        console.log(tag.getAttribute("src") + " DECODED");
+	        //console.log(tag.getAttribute("src") + " DECODED");
 	    });
 	    
 	    //POUR LA SUITE
@@ -1176,7 +1176,7 @@ function particuleAnimation()
 	{
 		const H_SCALE = window.innerWidth * 0.5;
 		const V_SCALE = window.innerHeight * 0.5;
-		const DPR = window.devicePixelRatio || 1;
+		const DPR = Math.min(window.devicePixelRatio || 1, 1);
 		const TIME_DELTA = Math.min((time - timePreviousRelative) * 0.001, 0.04);
 		
 		timePreviousRelative = time;
@@ -1580,7 +1580,7 @@ function windowResize()
 	{
 		const H_WINDOW = window.innerWidth;
 		const V_WINDOW = window.innerHeight;
-		const DPR = window.devicePixelRatio || 1;
+		const DPR = Math.min(window.devicePixelRatio || 1, 1);
 		
 		_tagCanvasParticule.width = Math.floor(H_WINDOW * DPR);
 		_tagCanvasParticule.height = Math.floor(V_WINDOW * DPR);
@@ -1792,24 +1792,6 @@ function interfaceAnimation()
 	
 	//VARIABLE TAG//////////////////////////////////////////////////
 	
-	function updateRectangle()
-	{
-		//RECTANGLE_GALLERY = _tagOverlayGallery.getBoundingClientRect();
-		//RECTANGLE_FOOTER = _tagOverlayFooter.getBoundingClientRect();
-		
-		widthTagOverlayGallery = _tagOverlayGallery.clientWidth;
-		heightTagOverlayGallery = _tagOverlayGallery.clientHeight;
-		heightTagOverlayFooter = _tagOverlayFooter.clientHeight;
-		
-		/*for (index = 0; index < _countTagMediaImg; index++)
-		{
-			RECTANGLE_IMG [index] = _tagImg[index].getBoundingClientRect();
-		}*/
-		console.log("widthTagOverlayGallery = " + widthTagOverlayGallery);
-	}
-	
-	updateRectangle();
-	_INTERVAL.updateRectangle = setInterval (updateRectangle, 250);
 	
 	timePreviousRelative = performance.now();
 	timePreviousAbsolute = performance.now();
@@ -2166,18 +2148,19 @@ function interfaceAnimation()
 		
 		
 		//bottomHeader = 160 + RECTANGLE_HEADER.height;
-		
-		if (_foundTagBack === false)
+		//TO LOW FPS
+		/*if (_foundTagBack === false)
 		{
 			topGallery = V_WINDOW;//VERSION GALLERY
 		}
 		else
 		{
 			topGallery = 160;//VERSION PAGE
-		}
-		
+		}*/
+		//TO LOW FPS
 		//topFooter = RECTANGLE_FOOTER.height + 30;
-		topFooter = heightTagOverlayFooter + 30;
+		//TO LOW FPS
+		/*topFooter = heightTagOverlayFooter + 30;
 		
 		if (_foundTagBack === false)
 		{
@@ -2188,8 +2171,8 @@ function interfaceAnimation()
 		{
 			//scrollMax = ((160 + RECTANGLE_GALLERY.height) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
 			scrollMax = ((160 + heightTagOverlayGallery) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
-		}
-		
+		}*/
+		//TO LOW FPS
 		if (scrollMax < 0)
 		{
 			scrollMax = 0;
@@ -2347,7 +2330,9 @@ function interfaceAnimation()
 			transformTagScrollDownHeader = "translate(" + (-35 * (1 - fadeInQuadratic)) + "px, " + (-35 * (1 - fadeInQuadratic)) + "px)";
 		}
 		
-		topTagOverlayGallery = topGallery + "px";
+		//TO LOW FPS
+		//topTagOverlayGallery = topGallery + "px";
+		//TO LOW FPS
 		opacityTagOverlayGallery = fadeInLinear;
 		transformTagOverlayGallery = "translate(0px, " + (_translateSmooth) + "px)";
 		
@@ -2359,16 +2344,18 @@ function interfaceAnimation()
 		
 		//ratioMediaImg1 = Math.min(RECTANGLE_GALLERY.width, 800) * 0.7;
 		//WIP
-		ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * 0.7;
+		//TO LOW FPS
+		//ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * 0.7;
+		//TO LOW FPS
 		//console.log("RECTANGLE_GALLERY.width = " + RECTANGLE_GALLERY.width + " clientWidth = " + _tagOverlayGallery.clientWidth);
-		
-		for (index = 0; index < _countTagMediaImg; index++)
+		//TO LOW FPS
+		/*for (index = 0; index < _countTagMediaImg; index++)
 		{
 			heightTagMediaGallery[index] = ratioMediaImg1 + "px";
 		}
 		
-		ratioMediaImg2 = ratioMediaImg1 * 0.5;
-		
+		ratioMediaImg2 = ratioMediaImg1 * 0.5;*/
+		//TO LOW FPS
 		for (index = 0; index < _countTagMediaImg; index++)
 		{
 			//const RECTANGLE_IMG = _tagImg[index].getBoundingClientRect();
@@ -2515,19 +2502,6 @@ function interfaceAnimation()
 		
 		//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		//RENDER
-		
-		//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-		//RENDER
-		
-		_ANIMATION_FRAME.updateAnimation4 = requestAnimationFrame(updateAnimation);
-	}
-	
-	//updateAnimation(timePreviousRelative);
-	_ANIMATION_FRAME.updateAnimation3 = requestAnimationFrame(updateAnimation);
-	//setInterval (updateAnimation, 20);
-	
-	function updateTag()
-	{
 		_tagOverlayTransitionEnter.style.display = displayTagOverlayTransitionEnter;
 		_tagOverlayTransitionEnter.style.opacity = opacityTagOverlayTransitionEnter;
 		_tagOverlayTransitionEnter.style.transform = transformTagOverlayTransitionEnter;
@@ -2556,6 +2530,7 @@ function interfaceAnimation()
 		{
 			_tagLetter[index].style.opacity = opacityTagLetter[index];
 			_tagLetter[index].style.width = widthTagLetter[index];
+			//_tagLetter[index].style.transform = "scaleX(" + widthTagLetter[index] + ")";
 		}
 		
 		if (_foundTagBack === true)
@@ -2586,7 +2561,9 @@ function interfaceAnimation()
 			_tagScrollDownHeader.style.transform = transformTagScrollDownHeader;
 		}
 		
-		_tagOverlayGallery.style.top = topTagOverlayGallery;
+		//TO LOW FPS FUNCTION
+		//_tagOverlayGallery.style.top = topTagOverlayGallery;
+		//TO LOW FPS FUNCTION
 		_tagOverlayGallery.style.opacity = opacityTagOverlayGallery;
 		_tagOverlayGallery.style.transform = transformTagOverlayGallery;
 		
@@ -2602,7 +2579,9 @@ function interfaceAnimation()
 		    
 			_tagMediaGallery[index].style.opacity = opacityTagMediaGallery[index];
 			//_tagMediaGallery[index].style.opacity = 0;
-			_tagMediaGallery[index].style.height = heightTagMediaGallery[index];
+			//TO LOW FPS
+			//_tagMediaGallery[index].style.height = heightTagMediaGallery[index];
+			//TO LOW FPS
 			_tagMediaGallery[index].style.transform = transformTagMediaGallery[index];
 			//NEW FOR VIDEO
 			if (HREF !== null)
@@ -2659,19 +2638,89 @@ function interfaceAnimation()
 		_tagResponseContact.style.opacity = opacityTagResponseContact;
 		_tagResponseContact.style.backgroundColor = backgroundColorTagResponseContact;
 		_tagResponseContact.style.transform = transformTagResponseContact;
+		//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+		//RENDER
+		
+		_ANIMATION_FRAME.updateAnimation4 = requestAnimationFrame(updateAnimation);
+	}
+	
+	//updateAnimation(timePreviousRelative);
+	_ANIMATION_FRAME.updateAnimation3 = requestAnimationFrame(updateAnimation);
+	//setInterval (updateAnimation, 20);
+	
+	/*function updateTag()
+	{
+		
 		
 		_ANIMATION_FRAME.updateAnimation6 = requestAnimationFrame(updateTag);
 	}
 	
 	//updateTag();
-	_ANIMATION_FRAME.updateAnimation5 = requestAnimationFrame(updateTag);
+	_ANIMATION_FRAME.updateAnimation5 = requestAnimationFrame(updateTag);*/
+	
+	
+	//LOW FPS FUNCTION
+	function updateRectangle()
+	{
+		const V_WINDOW = window.innerHeight;
+		
+		if (_foundTagBack === false)
+		{
+			topGallery = V_WINDOW;//VERSION GALLERY
+		}
+		else
+		{
+			topGallery = 160;//VERSION PAGE
+		}
+		
+		topTagOverlayGallery = topGallery + "px";
+		
+		widthTagOverlayGallery = _tagOverlayGallery.clientWidth;
+		heightTagOverlayGallery = _tagOverlayGallery.clientHeight;
+		heightTagOverlayFooter = _tagOverlayFooter.clientHeight;
+		
+		topFooter = heightTagOverlayFooter + 30;
+		
+		if (_foundTagBack === false)
+		{
+			//scrollMax = RECTANGLE_GALLERY.height + 100 + topFooter;//VERSION GALLERY
+			scrollMax = heightTagOverlayGallery + 100 + topFooter;//VERSION GALLERY
+		}
+		else
+		{
+			//scrollMax = ((160 + RECTANGLE_GALLERY.height) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
+			scrollMax = ((160 + heightTagOverlayGallery) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
+		}
+		
+		ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * 0.7;
+		
+		for (index = 0; index < _countTagMediaImg; index++)
+		{
+			heightTagMediaGallery[index] = ratioMediaImg1 + "px";
+		}
+		
+		ratioMediaImg2 = ratioMediaImg1 * 0.5;
+		
+		//RENDER LOW FPS
+		_tagOverlayGallery.style.top = topTagOverlayGallery;
+		
+		for (index = 0; index < _countTagMediaImg; index++)
+		{
+		    _tagMediaGallery[index].style.height = heightTagMediaGallery[index];
+		}
+		//RENDER LOW FPS
+	}
+	
+	updateRectangle();
+	_INTERVAL.updateRectangle = setInterval (updateRectangle, 500);
+	//LOW FPS FUNCTION
 	
 	_FUNCTION.pageshow = function()
 	{
-	    console.log("PAGE SHOW");
+	    //console.log("PAGE SHOW");
 		if (event.persisted === true)
 		{
-		    console.log("PAGE SHOW : event.persisted");
+		    //console.log("PAGE SHOW : event.persisted");
 			/*displayTagOverlayTransitionEnter = "visible";
 			opacityTagOverlayTransitionEnter = 1;
 			transformTagOverlayTransitionEnter = "none";
@@ -3156,17 +3205,17 @@ function clean()
 		_ANIMATION_FRAME.updateAnimation4 = null;
 	}
 	
-	if (_ANIMATION_FRAME.updateAnimation5 !== null)
+	/*if (_ANIMATION_FRAME.updateAnimation5 !== null)
 	{
 		cancelAnimationFrame (_ANIMATION_FRAME.updateAnimation5);
 		_ANIMATION_FRAME.updateAnimation5 = null;
-	}
+	}*/
 	
-	if (_ANIMATION_FRAME.updateAnimation6 !== null)
+	/*if (_ANIMATION_FRAME.updateAnimation6 !== null)
 	{
 		cancelAnimationFrame (_ANIMATION_FRAME.updateAnimation6);
 		_ANIMATION_FRAME.updateAnimation6 = null;
-	}
+	}*/
 	
 	if (_webGL !== null)
 	{
