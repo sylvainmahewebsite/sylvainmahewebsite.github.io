@@ -4265,7 +4265,7 @@ body #tag-media-video
 	bottom: 50%;
 	width: 100%;
 	min-width: auto;
-	max-width: 1200px;
+	max-width: 1000px;
 	height: auto;
 	min-height: auto;
 	max-height: auto;
@@ -4788,7 +4788,7 @@ body video
 	image-orientation: none;
 	transform-origin: center;
 	transform: none;
-	filter: grayscale(0.75);
+	filter: grayscale(0.5);
 	user-select: none;
 	cursor: auto;
 	pointer-events: none;

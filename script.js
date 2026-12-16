@@ -57,6 +57,7 @@ let _countTagButton = 0;
 let _tagMediaGallery = [];
 let _tagImg = [];
 let _countTagMediaImg = 0;
+let _srcImg = [];
 
 let _tagOverlayVideo = null;
 let _tagMediaVideo = null;
@@ -292,18 +293,20 @@ function tag()
 	
 	TAG_IMG_IN_DOCUMENT.forEach((tag, index) =>
 	{
-	    const IMAGE = new Image();
+	    //const SRC_IMG = tag.getAttribute("src");
 	    
-	    //PRELOAD
-	    IMAGE.src = tag.getAttribute("src");
+	    _tagImg[index] = tag;
+	    _srcImg[index] = tag.getAttribute("src");
+	    //_tagImg[index].src = "image/" + SRC_IMG + "_400.webp";
 	    
-	    IMAGE.decode().then(() =>
-	    {
-	        //console.log(tag.getAttribute("src") + " DECODED");
-	    });
+	    //if (_tagImg[index].decode)
+	    //{
+	        //_tagImg[index].decode().catch(() =>
+	        //{
+	        //});
+	    //}
 	    
-	    //POUR LA SUITE
-		_tagImg[index] = tag;
+	    //_srcImg[index] = SRC_IMG;
 	});
 	
 	if (_foundTagVideo === true)
@@ -2660,59 +2663,136 @@ function interfaceAnimation()
 	
 	
 	//LOW FPS FUNCTION
-	function updateRectangle()
+	function updateSize()
 	{
 		const V_WINDOW = window.innerHeight;
 		
-		if (_foundTagBack === false)
-		{
-			topGallery = V_WINDOW;//VERSION GALLERY
-		}
-		else
-		{
-			topGallery = 160;//VERSION PAGE
-		}
-		
-		topTagOverlayGallery = topGallery + "px";
-		
-		widthTagOverlayGallery = _tagOverlayGallery.clientWidth;
-		heightTagOverlayGallery = _tagOverlayGallery.clientHeight;
-		heightTagOverlayFooter = _tagOverlayFooter.clientHeight;
-		
-		topFooter = heightTagOverlayFooter + 30;
-		
-		if (_foundTagBack === false)
-		{
-			//scrollMax = RECTANGLE_GALLERY.height + 100 + topFooter;//VERSION GALLERY
-			scrollMax = heightTagOverlayGallery + 100 + topFooter;//VERSION GALLERY
-		}
-		else
-		{
-			//scrollMax = ((160 + RECTANGLE_GALLERY.height) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
-			scrollMax = ((160 + heightTagOverlayGallery) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
-		}
-		
-		ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * 0.7;
-		
-		for (index = 0; index < _countTagMediaImg; index++)
-		{
-			heightTagMediaGallery[index] = ratioMediaImg1 + "px";
-		}
-		
-		ratioMediaImg2 = ratioMediaImg1 * 0.5;
-		
-		//RENDER LOW FPS
-		_tagOverlayGallery.style.top = topTagOverlayGallery;
-		
-		for (index = 0; index < _countTagMediaImg; index++)
-		{
-		    _tagMediaGallery[index].style.height = heightTagMediaGallery[index];
-		}
-		//RENDER LOW FPS
+	    if (_foundTagBack === false)
+	    {
+		    topGallery = V_WINDOW;//VERSION GALLERY
+	    }
+	    else
+	    {
+		    topGallery = 160;//VERSION PAGE
+	    }
+	    
+	    topTagOverlayGallery = topGallery + "px";
+	    
+	    widthTagOverlayGallery = _tagOverlayGallery.clientWidth;
+	    heightTagOverlayGallery = _tagOverlayGallery.clientHeight;
+	    heightTagOverlayFooter = _tagOverlayFooter.clientHeight;
+	    
+	    topFooter = heightTagOverlayFooter + 30;
+	    
+	    if (_foundTagBack === false)
+	    {
+		    //scrollMax = RECTANGLE_GALLERY.height + 100 + topFooter;//VERSION GALLERY
+		    scrollMax = heightTagOverlayGallery + 100 + topFooter;//VERSION GALLERY
+	    }
+	    else
+	    {
+		    //scrollMax = ((160 + RECTANGLE_GALLERY.height) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
+		    scrollMax = ((160 + heightTagOverlayGallery) - V_WINDOW) + 100 + topFooter;//VERSION PAGE
+	    }
+	    
+	    //ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * 0.7;
+	    ratioMediaImg1 = Math.min(widthTagOverlayGallery, 800) * (1 / 1.5);
+	    
+	    for (index = 0; index < _countTagMediaImg; index++)
+	    {
+		    heightTagMediaGallery[index] = ratioMediaImg1 + "px";
+	    }
+	    
+	    ratioMediaImg2 = ratioMediaImg1 * 0.5;
+	    
+	    //RENDER LOW FPS
+	    _tagOverlayGallery.style.top = topTagOverlayGallery;
+	    
+	    for (index = 0; index < _countTagMediaImg; index++)
+	    {
+	        _tagMediaGallery[index].style.height = heightTagMediaGallery[index];
+	    }
+	    //RENDER LOW FPS
 	}
 	
-	updateRectangle();
-	_INTERVAL.updateRectangle = setInterval (updateRectangle, 500);
+	updateSize();
+	
+	var hWindowPrevious = 0;
+	var vWindowPrevious = 0;
+	var widthTagOverlayGalleryPrevious = 0;
+	var heightTagOverlayGalleryPrevious = 0;
+	var heightTagOverlayFooterPrevious = 0;
+	
+	function detectResize()
+	{
+	    const H_WINDOW = window.innerWidth;
+	    const V_WINDOW = window.innerHeight;
+	    
+	    //widthTagOverlayGallery = _tagOverlayGallery.clientWidth;
+	    //heightTagOverlayGallery = _tagOverlayGallery.clientHeight;
+	    //heightTagOverlayFooter = _tagOverlayFooter.clientHeight;
+	    
+	    if (H_WINDOW !== hWindowPrevious || V_WINDOW !== vWindowPrevious || widthTagOverlayGallery !== widthTagOverlayGalleryPrevious)
+		//if (H_WINDOW !== hWindowPrevious || V_WINDOW !== vWindowPrevious || widthTagOverlayGallery !== widthTagOverlayGalleryPrevious || heightTagOverlayGallery !== heightTagOverlayGalleryPrevious || heightTagOverlayFooter !== heightTagOverlayFooterPrevious)
+		{
+	        hWindowPrevious = H_WINDOW;
+	        vWindowPrevious = V_WINDOW;
+	        widthTagOverlayGalleryPrevious = widthTagOverlayGallery;
+	        //heightTagOverlayGalleryPrevious = heightTagOverlayGallery;
+	        //heightTagOverlayFooterPrevious = heightTagOverlayFooter;
+	        
+	        if (widthTagOverlayGallery > 700)
+	        {
+	            for (index = 0; index < _countTagMediaImg; index++)
+	            {
+	                _tagImg[index].src = "image/" + _srcImg[index] + "_800.webp";
+	                
+	                if (_tagImg[index].decode)
+	                {
+	                    _tagImg[index].decode().catch(() =>
+	                    {
+	                    });
+	                }
+	            }
+	        }
+	        else if (widthTagOverlayGallery > 500)
+	        {
+	            for (index = 0; index < _countTagMediaImg; index++)
+	            {
+	                _tagImg[index].src = "image/" + _srcImg[index] + "_600.webp";
+	                
+	                if (_tagImg[index].decode)
+	                {
+	                    _tagImg[index].decode().catch(() =>
+	                    {
+	                    });
+	                }
+	            }
+	        }
+	        else
+	        {
+	            for (index = 0; index < _countTagMediaImg; index++)
+	            {
+	                _tagImg[index].src = "image/" + _srcImg[index] + "_400.webp";
+	                
+	                if (_tagImg[index].decode)
+	                {
+	                    _tagImg[index].decode().catch(() =>
+	                    {
+	                    });
+	                }
+	            }
+	        }
+	        
+	        updateSize();
+	    }
+	}
+	
+	detectResize();
+	_INTERVAL.detectResize = setInterval (detectResize, 250);
+	
+	//updateRectangle();
+	//_INTERVAL.updateRectangle = setInterval (updateRectangle, 500);
 	//LOW FPS FUNCTION
 	
 	_FUNCTION.pageshow = function()
@@ -3175,10 +3255,10 @@ function clean()
 	
 	//window.removeEventListener("focus", _FUNCTION.focus);
 	
-	if (_INTERVAL.updateRectangle !== null)
+	if (_INTERVAL.detectResize !== null)
 	{
-		clearInterval (_INTERVAL.updateRectangle);
-		_INTERVAL.updateRectangle = null;
+		clearInterval (_INTERVAL.detectResize);
+		_INTERVAL.detectResize = null;
 	}
 	
 	if (_ANIMATION_FRAME.updateAnimation1 !== null)
