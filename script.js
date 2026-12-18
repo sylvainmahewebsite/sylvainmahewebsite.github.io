@@ -340,11 +340,11 @@ function imu()
 	
 	_FUNCTION.imuRead = function (event)
 	{
-		const SMOOTH_TIME_R = 1 - Math.exp(-event.interval * SMOOTH_R);
+		const SMOOTH_TIME_R = (1 - Math.exp(-event.interval * SMOOTH_R)*2);
 		
-		alphaAccelerometer += (event.rotationRate.alpha - alphaAccelerometer) * SMOOTH_TIME_R;
-		betaAccelerometer += (event.rotationRate.beta - betaAccelerometer) * SMOOTH_TIME_R;
-		gammaAccelerometer += (event.rotationRate.gamma - gammaAccelerometer) * SMOOTH_TIME_R;
+		alphaAccelerometer += (event.rotationRate.alpha*0.5 - alphaAccelerometer) * SMOOTH_TIME_R;
+		betaAccelerometer += (event.rotationRate.beta*0.5 - betaAccelerometer) * SMOOTH_TIME_R;
+		gammaAccelerometer += (event.rotationRate.gamma*0.5 - gammaAccelerometer) * SMOOTH_TIME_R;
 	}
 	
 	if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function")
@@ -2058,7 +2058,7 @@ function interfaceAnimation()
 				    transformTagButtonGallery[_indexButton] = "scale(" + (1 + (0.15 * fadeInQuadratic6)) + ")";
 				    
 					opacityTagOverlayVideo = fadeInLinear6;
-					transformTagMediaVideo = "translateY(-50%) scale(" + (0.5 + (0.6 * fadeInQuadratic6)) + ")";
+					transformTagMediaVideo = "translateY(-50%) scale(" + (0.5 + (0.5 * fadeInQuadratic6)) + ")";
 				}
 				else
 				{
@@ -2077,7 +2077,7 @@ function interfaceAnimation()
 	                pointerEventsTagButtonGallery = "auto";
 	                */
 	                opacityTagOverlayVideo = 1;
-					transformTagMediaVideo = "translateY(-50%) scale(" + 1.1 + ")";
+					transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
 	                cursorTagMediaVideo = "pointer";
 	                pointerEventsTagMediaVideo = "auto";
 	                /*
@@ -2090,7 +2090,7 @@ function interfaceAnimation()
 				    //timePreviousAbsolute4 = performance.now();
 				    
 				    //_stateButtonAnimation = 3;
-				    _inhibitVideo = false;
+				   // _inhibitVideo = false;
 				}
 			}
 			else if (_stateButtonVideoAnimation === 3)
@@ -2098,7 +2098,7 @@ function interfaceAnimation()
 				transformTagButtonGallery[_indexButton] = "scale(" + 1.15 + ")";
 			    
 			    opacityTagOverlayVideo = 1;
-				transformTagMediaVideo = "translateY(-50%) scale(" + 1.1 + ")";
+				transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
                 cursorTagMediaVideo = "auto";
                 pointerEventsTagMediaVideo = "none";
 				
@@ -2115,7 +2115,7 @@ function interfaceAnimation()
 				    transformTagButtonGallery[_indexButton] = "scale(" + (1 + (0.15 * (1 - fadeInLinear6))) + ")";
 				    
 					opacityTagOverlayVideo = 1 - fadeInLinear6;
-					transformTagMediaVideo = "translateY(-50%) scale(" + (1 + (0.1 * (1 - fadeInQuadratic7))) + ")";
+					transformTagMediaVideo = "translateY(-50%) scale(" + (0.9 + (0.1 * (1 - fadeInQuadratic7))) + ")";
 				}
 				else
 				{
@@ -2663,9 +2663,33 @@ function interfaceAnimation()
 	
 	
 	//LOW FPS FUNCTION
+	
+	
 	function updateSize()
 	{
+		const H_WINDOW = window.innerWidth;
 		const V_WINDOW = window.innerHeight;
+		
+		var widthVideo = 0;
+		var heightVideo = 0;
+		
+		if ((H_WINDOW / 16 * 9) > V_WINDOW)
+		{
+			widthVideo = V_WINDOW * 16 / 9;
+			heightVideo = V_WINDOW;
+			
+		}
+		
+		//_tagMediaVideo.style.width = widthVideo + "px"
+		_tagMediaVideo.style.height = heightVideo + "px"
+		
+		
+		
+		
+		
+		
+		
+		
 		
 	    if (_foundTagBack === false)
 	    {
@@ -2988,10 +3012,16 @@ function href()
 					    
 					    _stateButtonVideoAnimation = 1;
 					    
-					    setTimeout(() =>
-					    {
-					        _tagVideo.play();
-					    }, 1100);
+					
+					
+					
+					setTimeout(() =>
+					{
+					    _tagVideo.play();
+						    _inhibitVideo=false;
+						
+					}, 1000);
+					 //   _tagVideo.play();
 					}
 			    }
 			    

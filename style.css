@@ -4263,9 +4263,9 @@ body #tag-media-video
 	right: auto;
 	top: 50%;
 	bottom: 50%;
-	width: 100%;
+	width: auto;
 	min-width: auto;
-	max-width: 1000px;
+	max-width: auto;
 	height: auto;
 	min-height: auto;
 	max-height: auto;
@@ -4342,6 +4342,8 @@ body #tag-media-video
 	pointer-events: none;
 	-webkit-tap-highlight-color: transparent;
 	-webkit-touch-callout: none;
+	
+	
 }
 
 body #tag-cross-video
