@@ -331,20 +331,24 @@ function tag()
 
 function imu()
 {
+    let timePreviousRelative = 0;
+	let alphaAccelerometerRaw = 0;
+	let betaAccelerometerRaw = 0;
+	let gammaAccelerometerRaw = 0;
 	let alphaAccelerometer = 0;
 	let betaAccelerometer = 0;
 	let gammaAccelerometer = 0;
-	const SMOOTH_R = 0.001;
-	const TRAVEL_RXY = 1250;
-	const TRAVEL_RZ = 500;
+	let smoothAccelerometer = 0;
+	const SMOOTH_R_A = 0.3;
+	const SMOOTH_R_B = 0.001;
+	const TRAVEL_RXY = 1000;
+	const TRAVEL_RZ = 400;
 	
 	_FUNCTION.imuRead = function (event)
 	{
-		const SMOOTH_TIME_R = (1 - Math.exp(-event.interval * SMOOTH_R)*2);
-		
-		alphaAccelerometer += (event.rotationRate.alpha*0.5 - alphaAccelerometer) * SMOOTH_TIME_R;
-		betaAccelerometer += (event.rotationRate.beta*0.5 - betaAccelerometer) * SMOOTH_TIME_R;
-		gammaAccelerometer += (event.rotationRate.gamma*0.5 - gammaAccelerometer) * SMOOTH_TIME_R;
+		alphaAccelerometerRaw = event.rotationRate.alpha;
+		betaAccelerometerRaw = event.rotationRate.beta;
+		gammaAccelerometerRaw = event.rotationRate.gamma;
 	}
 	
 	if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function")
@@ -362,30 +366,41 @@ function imu()
 		window.addEventListener("devicemotion", _FUNCTION.imuRead);
 	}
 	
-	function updateAccelerometer()
+	timePreviousRelative = performance.now();
+	
+	function updateAccelerometer(time)
 	{
+	    const TIME_DELTA = Math.min((time - timePreviousRelative) * 0.001, 0.04);
+		
+		timePreviousRelative = time;
+		
+		smoothAccelerometer = 1 - Math.pow(SMOOTH_R_A, TIME_DELTA);
+		alphaAccelerometer += (alphaAccelerometerRaw - alphaAccelerometer) * smoothAccelerometer;
+		betaAccelerometer += (betaAccelerometerRaw - betaAccelerometer) * smoothAccelerometer;
+		gammaAccelerometer += (gammaAccelerometerRaw - gammaAccelerometer) * smoothAccelerometer;
+		
 		if (_orientationScreen === 1)
 		{
-			_rxAccelerometer = Math.tanh(betaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
-			_ryAccelerometer = -Math.tanh(alphaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
+			_rxAccelerometer = Math.tanh(betaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
+			_ryAccelerometer = -Math.tanh(alphaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
 		}
 		else if (_orientationScreen === 2)
 		{
-			_rxAccelerometer = -Math.tanh(betaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
-			_ryAccelerometer = Math.tanh(alphaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
+			_rxAccelerometer = -Math.tanh(betaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
+			_ryAccelerometer = Math.tanh(alphaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
 		}
 		else if (_orientationScreen === 3)
 		{
-			_rxAccelerometer = Math.tanh(alphaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
-			_ryAccelerometer = Math.tanh(betaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
+			_rxAccelerometer = Math.tanh(alphaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
+			_ryAccelerometer = Math.tanh(betaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
 		}
 		else if (_orientationScreen === 4)
 		{
-			_rxAccelerometer = -Math.tanh(alphaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
-			_ryAccelerometer = -Math.tanh(betaAccelerometer * SMOOTH_R) * TRAVEL_RXY;
+			_rxAccelerometer = -Math.tanh(alphaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
+			_ryAccelerometer = -Math.tanh(betaAccelerometer * SMOOTH_R_B) * TRAVEL_RXY;
 		}
 		
-		_rzAccelerometer = ((-Math.tanh(gammaAccelerometer * SMOOTH_R) * TRAVEL_RZ) * Math.PI) / 180;
+		_rzAccelerometer = ((-Math.tanh(gammaAccelerometer * SMOOTH_R_B) * TRAVEL_RZ) * Math.PI) / 180;
 		
 		_ANIMATION_FRAME.updateAccelerometer2 = requestAnimationFrame(updateAccelerometer);
 	}
@@ -1776,6 +1791,7 @@ function interfaceAnimation()
 	let transformTagMediaVideo = 0;
 	let cursorTagMediaVideo = 0;
 	let pointerEventsTagMediaVideo = 0;
+	//let volumeTagVideo = 0;
 	//NEW FOR VIDEO
 	
 	let opacityTagLineFooter = 0;
@@ -2036,9 +2052,14 @@ function interfaceAnimation()
 	            pointerEventsTagButtonGallery = "none";
 	            
 	            opacityTagOverlayVideo = 0;
-			    transformTagMediaVideo = "translateY(-50%) scale(" + 0.5 + ")";
+			    //transformTagMediaVideo = "translateY(-50%) scale(" + 0.5 + ")";
+			    transformTagMediaVideo = "scale(" + 0.5 + ")";
 			    cursorTagMediaVideo = "auto";
 	            pointerEventsTagMediaVideo = "none";
+	            
+	            //volumeTagVideo = 0;
+	            _tagVideo.volume = 0;
+	            _tagVideo.play();
 	            
 	            cursorTagInputContactFooter = "auto";
 	            pointerEventsTagInputContactFooter = "none";
@@ -2058,7 +2079,12 @@ function interfaceAnimation()
 				    transformTagButtonGallery[_indexButton] = "scale(" + (1 + (0.15 * fadeInQuadratic6)) + ")";
 				    
 					opacityTagOverlayVideo = fadeInLinear6;
-					transformTagMediaVideo = "translateY(-50%) scale(" + (0.5 + (0.5 * fadeInQuadratic6)) + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + (0.5 + (0.6 * fadeInQuadratic6)) + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + (0.5 + (0.5 * fadeInQuadratic6)) + ")";
+					transformTagMediaVideo = "scale(" + (0.5 + (0.5 * fadeInQuadratic6)) + ")";
+					
+					//volumeTagVideo = fadeInLinear6;
+	                _tagVideo.volume = fadeInQuadratic7;
 				}
 				else
 				{
@@ -2077,9 +2103,14 @@ function interfaceAnimation()
 	                pointerEventsTagButtonGallery = "auto";
 	                */
 	                opacityTagOverlayVideo = 1;
-					transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + 1.1 + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+					transformTagMediaVideo = "scale(" + 1 + ")";
 	                cursorTagMediaVideo = "pointer";
 	                pointerEventsTagMediaVideo = "auto";
+	                
+	                //volumeTagVideo = 1;
+	                _tagVideo.volume = 1;
 	                /*
 	                cursorTagInputContactFooter = "text";
 	                pointerEventsTagInputContactFooter = "auto";
@@ -2090,7 +2121,8 @@ function interfaceAnimation()
 				    //timePreviousAbsolute4 = performance.now();
 				    
 				    //_stateButtonAnimation = 3;
-				   // _inhibitVideo = false;
+				    //TO LOW FPS FUNCTION
+				    _inhibitVideo = false;
 				}
 			}
 			else if (_stateButtonVideoAnimation === 3)
@@ -2098,9 +2130,14 @@ function interfaceAnimation()
 				transformTagButtonGallery[_indexButton] = "scale(" + 1.15 + ")";
 			    
 			    opacityTagOverlayVideo = 1;
-				transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+				//transformTagMediaVideo = "translateY(-50%) scale(" + 1.1 + ")";
+				//transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+				transformTagMediaVideo = "scale(" + 1 + ")";
                 cursorTagMediaVideo = "auto";
                 pointerEventsTagMediaVideo = "none";
+                
+                //volumeTagVideo = 1;
+	            _tagVideo.volume = 1;
 				
 			    //transformTagButtonGallery[_indexButton] = "scale(" + 1 + ")";
 			    timePreviousRelative6 = performance.now();
@@ -2115,7 +2152,12 @@ function interfaceAnimation()
 				    transformTagButtonGallery[_indexButton] = "scale(" + (1 + (0.15 * (1 - fadeInLinear6))) + ")";
 				    
 					opacityTagOverlayVideo = 1 - fadeInLinear6;
-					transformTagMediaVideo = "translateY(-50%) scale(" + (0.9 + (0.1 * (1 - fadeInQuadratic7))) + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + (1 + (0.1 * (1 - fadeInQuadratic7))) + ")";
+					//transformTagMediaVideo = "translateY(-50%) scale(" + (0.9 + (0.1 * (1 - fadeInQuadratic7))) + ")";
+					transformTagMediaVideo = "scale(" + (0.9 + (0.1 * (1 - fadeInQuadratic7))) + ")";
+					
+					//volumeTagVideo = 1 - fadeInLinear6;
+	                _tagVideo.volume = 1 - fadeInQuadratic7;
 				}
 				else
 				{
@@ -2132,7 +2174,13 @@ function interfaceAnimation()
 	                pointerEventsTagButtonGallery = "auto";
 	                
 					opacityTagOverlayVideo = 0;
-			        transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+			        //transformTagMediaVideo = "translateY(-50%) scale(" + 1 + ")";
+			        //transformTagMediaVideo = "translateY(-50%) scale(" + 0.9 + ")";
+			        transformTagMediaVideo = "scale(" + 0.9 + ")";
+			        
+			        //volumeTagVideo = 0;
+			        _tagVideo.volume = 0;
+			        _tagVideo.pause();
 			        
 			        cursorTagInputContactFooter = "text";
 	                pointerEventsTagInputContactFooter = "auto";
@@ -2262,11 +2310,11 @@ function interfaceAnimation()
 		
 		if (_foundTagBack === true)
 		{
-			let varAnimation = 0;
+			let animationBack = 0;
 			
 			if (_stateBackAnimation === 0)
 			{
-				varAnimation = 0;
+				animationBack = 0;
 			}
 			else if (_stateBackAnimation === 1)
 			{
@@ -2278,7 +2326,7 @@ function interfaceAnimation()
 				leftTagLineTransitionLeave = "0dvw";
 				widthTagLineTransitionLeave = "15dvw";
 				
-				varAnimation = 0;
+				animationBack = 0;
 				
 				timePreviousRelative4 = performance.now();
 				timePreviousAbsolute4 = performance.now();
@@ -2296,7 +2344,7 @@ function interfaceAnimation()
 					leftTagLineTransitionLeave = (100 * fadeInQuadratic4) + "dvw";
 					widthTagLineTransitionLeave = (15 - (15 * fadeInQuadratic4)) + "dvw";
 					
-					varAnimation = fadeInQuadratic4;
+					animationBack = fadeInQuadratic4;
 				}
 				else
 				{
@@ -2307,12 +2355,12 @@ function interfaceAnimation()
 					leftTagLineTransitionLeave = "100dvw";
 					widthTagLineTransitionLeave = "0dvw";
 					
-					varAnimation = 1;
+					animationBack = 1;
 				}
 			}
 			
 			opacityTagBack = fadeInLinear;
-			transformTagBack = "translate(" + ((50 * (1 - fadeInQuadratic)) + (-15 * varAnimation)) + "px, 0px)";
+			transformTagBack = "translate(" + ((50 * (1 - fadeInQuadratic)) + (-15 * animationBack)) + "px, 0px)";
 		}
 		
 		if (_foundTagBack === false)
@@ -2620,6 +2668,8 @@ function interfaceAnimation()
 		    _tagMediaVideo.style.transform = transformTagMediaVideo;
 		    _tagMediaVideo.style.cursor = cursorTagMediaVideo;
 		    _tagMediaVideo.style.pointerEvents = pointerEventsTagMediaVideo;
+		    
+		    //_tagVideo.volume = volumeTagVideo;
 		}
 		//NEW FOR VIDEO
 		//TAG VIDEO
@@ -2663,33 +2713,43 @@ function interfaceAnimation()
 	
 	
 	//LOW FPS FUNCTION
-	
-	
 	function updateSize()
 	{
-		const H_WINDOW = window.innerWidth;
-		const V_WINDOW = window.innerHeight;
-		
-		var widthVideo = 0;
-		var heightVideo = 0;
-		
-		if ((H_WINDOW / 16 * 9) > V_WINDOW)
-		{
-			widthVideo = V_WINDOW * 16 / 9;
-			heightVideo = V_WINDOW;
-			
-		}
-		
-		//_tagMediaVideo.style.width = widthVideo + "px"
-		_tagMediaVideo.style.height = heightVideo + "px"
-		
-		
-		
-		
-		
-		
-		
-		
+	    ////////////////////////////////////////////////////////////////
+	    const H_WINDOW = window.innerWidth;
+	    const V_WINDOW = window.innerHeight;
+	    let leftMediaVideo = 0;
+	    let topMediaVideo = 0;
+	    let widthMediaVideo = 0;
+	    let heightMediaVideo = 0;
+	    
+	    if (_foundTagVideo === true)
+	    {
+	        if ((H_WINDOW / 1.5) > V_WINDOW && (V_WINDOW * 1.5) < 666)
+	        {
+	            leftMediaVideo = ((H_WINDOW - (V_WINDOW * 1.5)) * 0.5) + "px";
+	            topMediaVideo = 0 + "px";
+	            widthMediaVideo = (V_WINDOW * 1.5) + "px";
+	            heightMediaVideo = V_WINDOW + "px";
+	        }
+	        else if (V_WINDOW > (H_WINDOW / 1.5) && H_WINDOW < 1000)
+	        {
+	            leftMediaVideo = 0 + "px";
+	            topMediaVideo = ((V_WINDOW - (H_WINDOW / 1.5)) * 0.5) + "px";
+	            widthMediaVideo = H_WINDOW + "px";
+	            heightMediaVideo = (H_WINDOW / 1.5) + "px";
+	        }
+	        else
+	        {
+	            leftMediaVideo = ((H_WINDOW - 1000) * 0.5) + "px";
+	            topMediaVideo = ((V_WINDOW - 666) * 0.5) + "px";
+	            widthMediaVideo = 1000 + "px";
+	            heightMediaVideo = 666 + "px";
+	        }
+	    }
+	    ////////////////////////////////////////////////////////////////
+	    
+		//const V_WINDOW = window.innerHeight;
 		
 	    if (_foundTagBack === false)
 	    {
@@ -2736,16 +2796,24 @@ function interfaceAnimation()
 	    {
 	        _tagMediaGallery[index].style.height = heightTagMediaGallery[index];
 	    }
+	    
+	    if (_foundTagVideo === true)
+	    {
+	        _tagMediaVideo.style.left = leftMediaVideo;
+	        _tagMediaVideo.style.top = topMediaVideo;
+	        _tagMediaVideo.style.width = widthMediaVideo;
+	        _tagMediaVideo.style.height = heightMediaVideo;
+	    }
 	    //RENDER LOW FPS
 	}
 	
 	updateSize();
 	
-	var hWindowPrevious = 0;
-	var vWindowPrevious = 0;
-	var widthTagOverlayGalleryPrevious = 0;
-	var heightTagOverlayGalleryPrevious = 0;
-	var heightTagOverlayFooterPrevious = 0;
+	let hWindowPrevious = 0;
+	let vWindowPrevious = 0;
+	let widthTagOverlayGalleryPrevious = 0;
+	let heightTagOverlayGalleryPrevious = 0;
+	let heightTagOverlayFooterPrevious = 0;
 	
 	function detectResize()
 	{
@@ -3012,16 +3080,20 @@ function href()
 					    
 					    _stateButtonVideoAnimation = 1;
 					    
-					
-					
-					
-					setTimeout(() =>
-					{
-					    _tagVideo.play();
-						    _inhibitVideo=false;
-						
-					}, 1000);
-					 //   _tagVideo.play();
+					    /*setTimeout(() =>
+					    {
+					        _tagVideo.volume = 1;
+					        _tagVideo.play();
+					        
+					        _inhibitVideo = false;
+					    }, 1000);*/
+					    //_tagVideo.play();
+					    //_inhibitVideo = false;
+					    
+					    /*setTimeout(() =>
+					    {
+					        _inhibitVideo = false;
+					    }, 1000);*/
 					}
 			    }
 			    
@@ -3142,7 +3214,7 @@ function exitVideo()
 			    //_inhibitNavigation = true;
 			    //_inhibitVideo = true;
 			    //_inhibitAll = true;
-			    _tagVideo.pause();
+			    //_tagVideo.pause();
 			    
 			    _stateButtonVideoAnimation = 3;
 		    }
@@ -3390,6 +3462,46 @@ function clean()
 	window.addEventListener("pageshow", _FUNCTION.pageshow);
 }*/
 
+function observer()
+{
+    let observer = null;
+    const OPTION_OBSERVER = {childList: true, subtree: true};
+    
+    const observe = (mutation1) =>
+	{
+	    mutation1.forEach((mutation2) =>
+	    {
+	        mutation2.addedNodes.forEach((node) =>
+	        {
+	            if (node.nodeType === Node.ELEMENT_NODE)
+	            {
+	                const DIV_IN_NODE = node.querySelectorAll("div");
+	                
+	                if (node.tagName === "div" || node.tagName === "DIV")
+	                {
+	                    if (node.id.startsWith("tag-") === false)
+	                    {
+	                        node.remove();
+	                    }
+	                }
+	                
+	                DIV_IN_NODE.forEach((div) =>
+	                {
+	                    if (div.id.startsWith("tag-") === false)
+	                    {
+	                        div.remove();
+	                    }
+	                });
+	            }
+	        });
+	    });
+	};
+	
+    observer = new MutationObserver(observe);
+    
+	observer.observe(document.documentElement, OPTION_OBSERVER);
+}
+
 async function loading()
 {
 	/*if (_stateLoading === 1)
@@ -3442,6 +3554,8 @@ async function loading()
 	href();
 	exitVideo();
 	input();
+	
+	observer();
 }
 
 window.addEventListener("load", loading, { once: true });
