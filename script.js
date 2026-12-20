@@ -2366,7 +2366,7 @@ function interfaceAnimation()
 		if (_foundTagBack === false)
 		{
 			opacityTagOverlayHeader = opacitySmooth;
-			//transformTagOverlayHeader = "scale(" + scaleSmooth + ")";
+			transformTagOverlayHeader = "scale(" + scaleSmooth + ")";
 			
 			opacityTagOvertitleHeader = fadeInLinear;
 			transformTagOvertitleHeader = "translate(" + (-10 * (1 - fadeInQuadratic)) + "px, 0px)";
