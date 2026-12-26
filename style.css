@@ -4,7 +4,7 @@
 	
 	--colorZZZ: #ffffff;
 	
-	--colorB: rgb(31, 32, 34);
+	--colorB: #1E0AE6;
 	--colorC: rgba(31, 32, 34, 0);
 	--colorD: rgba(31, 32, 34, 0);
 	--colorE: rgba(31, 32, 34, 0);
@@ -184,7 +184,7 @@ body
 	padding-right: 0px;
 	padding-top: 0px;
 	padding-bottom: 0px;
-	background-color: var(--colorB);
+	background-color: #1E0AE6;
 	background-image: none;
 	background-attachment: local;
 	background-clip: border-box;
@@ -523,7 +523,7 @@ body #tag-overlay-transition-enter
 	padding-right: 0px;
 	padding-top: 0px;
 	padding-bottom: 0px;
-	background-color: var(--colorB);
+	background-color: #0011FF;
 	background-image: none;
 	background-attachment: local;
 	background-clip: border-box;
@@ -636,7 +636,7 @@ body #tag-line-transition-enter
 	padding-right: 0px;
 	padding-top: 0px;
 	padding-bottom: 0px;
-	background-color: var(--colorG);
+	background-color: #ffffff;
 	background-image: none;
 	background-attachment: local;
 	background-clip: border-box;
@@ -5416,7 +5416,7 @@ body #tag-form-contact-footer
 	padding-right: 0px;
 	padding-top: 0px;
 	padding-bottom: 0px;
-	background-color: var(--colorB);
+	background-color: #493BFF;
 	background-image: none;
 	background-attachment: local;
 	background-clip: border-box;
