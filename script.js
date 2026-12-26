@@ -25,10 +25,13 @@ customElements.define("tag-contact-footer", class extends HTMLElement{});
 customElements.define("tag-input-contact-footer", class extends HTMLElement{});
 customElements.define("tag-submit-contact-footer", class extends HTMLElement{});
 customElements.define("tag-response-contact", class extends HTMLElement{});
+customElements.define("tag-test", class extends HTMLElement{});
 
+let _switchsmooth = false;
 //let _stateLoading = 1;
 //let _tagTextLoading = null;
 //let _tagBarLoading = null;
+let _tagTest = null;
 let _tagOverlayTransitionEnter = null;
 let _tagLineTransitionEnter = null;
 let _tagOverlayTransitionLeave = null;
@@ -64,6 +67,7 @@ let _tagMediaVideo = null;
 let _tagVideo = null;
 
 let _eventScroll = 0;
+let _eventScrollVelocity = 0;
 let _tagExploretitleGallery = null;
 let _tagOverlayFooter = null;
 let _tagLineFooter = null;
@@ -227,6 +231,8 @@ function tag()
 	_tagLineTransitionEnter = document.getElementById("tag-line-transition-enter");
 	_tagOverlayTransitionLeave = document.getElementById("tag-overlay-transition-leave");
 	_tagLineTransitionLeave = document.getElementById("tag-line-transition-leave");
+	
+	_tagTest = document.getElementById("tag-test");
 	
 	_tagCanvasParticule = document.getElementById("tag-canvas-particule");
 	
@@ -513,12 +519,12 @@ function particuleAnimation()
 	let countPixel = 0;
 	let randomLogo = 0;
 	const SAFE_SQRT = 0.000001;
-	const TEXT_LOGO = "S";
+	const TEXT_LOGO = "M";
 	const FONT_LOGO = "fontA";
-	const SIZE_LOGO = 700;
-	const WEIGHT_LOGO = 200;
+	const SIZE_LOGO = 500;
+	const WEIGHT_LOGO = 400;
 	const COUNT_PARTICLE = /*10000*/3500;
-	const COUNT_PARTICLE_SHAPE = /*7500*/2625;
+	const COUNT_PARTICLE_SHAPE = /*7500*/3000;
 	const SIZE_X_SPIN_SHAPE = 1000;
 	const SIZE_Y_SPIN_SHAPE = 500;
 	const COUNT_SPIN_SHAPE = 4;
@@ -650,6 +656,7 @@ function particuleAnimation()
 			{
 				activeTouch = true;
 				_eventScroll += deltaY * 1.5;
+			//	_eventScrollVelocity = deltaY
 				event.preventDefault();
 			}
 		}
@@ -662,6 +669,7 @@ function particuleAnimation()
 	_FUNCTION.touchend = function()
 	{
 		activeTouch = false;
+		_switchsmooth = true;
 		//activeTouchB = false;
 	}
 	
@@ -670,6 +678,7 @@ function particuleAnimation()
 	_FUNCTION.touchcancel = function()
 	{
 		activeTouch = false;
+		_switchsmooth = true;
 		//activeTouchB = false;
 	}
 	
@@ -827,7 +836,7 @@ function particuleAnimation()
 	function setupWebGL()
 	{
 		_webGL = _tagCanvasParticule.getContext("webgl");
-		_webGL.clearColor(0.075, 0.075, 0.075, 1);
+		_webGL.clearColor(0.1176, 0.0392, 0.9020, 1);
 		_webGL.enable(_webGL.BLEND);
 		_webGL.blendFunc(_webGL.SRC_ALPHA, _webGL.ONE_MINUS_SRC_ALPHA);
 		
@@ -1013,7 +1022,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(2, 3);
 				gradientStart[indexParticule] = 0.49;
-				alphaStart[indexParticule] = /*0.1*/0.2;
+				alphaStart[indexParticule] = /*0.1*/0.6;
 				mass[indexParticule] = randomFloat(1, 1.1);
 				proximity[indexParticule] = 2;
 				
@@ -1025,7 +1034,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(5, 6);
 				gradientStart[indexParticule] = 0.49;
-				alphaStart[indexParticule] = /*0.04*/0.08;
+				alphaStart[indexParticule] = /*0.04*/0.3;
 				mass[indexParticule] = randomFloat(1, 1.1);
 				proximity[indexParticule] = randomFloat(1.7, 2);
 				
@@ -1037,7 +1046,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(15, 20);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.008*/0.016;
+				alphaStart[indexParticule] = /*0.008*/0.1;
 				mass[indexParticule] = randomFloat(1.1, 2);
 				proximity[indexParticule] = randomFloat(1, 2);
 				
@@ -1049,7 +1058,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(30, 50);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.008*/0.016;
+				alphaStart[indexParticule] = /*0.008*/0.1;
 				mass[indexParticule] = randomFloat(2, 3);
 				proximity[indexParticule] = randomFloat(1, 2);
 				
@@ -1064,7 +1073,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(2, 3);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.1*/0.2;
+				alphaStart[indexParticule] = /*0.1*/0.6;
 				mass[indexParticule] = randomFloat(1, 1.1);
 				proximity[indexParticule] = randomFloat(1, 1.1);
 			}
@@ -1073,7 +1082,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(5, 6);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.04*/0.08;
+				alphaStart[indexParticule] = /*0.04*/0.3;
 				mass[indexParticule] = randomFloat(1, 1.1);
 				proximity[indexParticule] = randomFloat(1, 1.25);
 			}
@@ -1082,7 +1091,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(15, 20);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.006*/0.012;
+				alphaStart[indexParticule] = /*0.006*/0.1;
 				mass[indexParticule] = randomFloat(1.1, 2);
 				proximity[indexParticule] = randomFloat(1, 1.5);
 			}
@@ -1091,7 +1100,7 @@ function particuleAnimation()
 			{
 				diameterStart[indexParticule] = randomFloat(30, 50);
 				gradientStart[indexParticule] = 0;
-				alphaStart[indexParticule] = /*0.006*/0.012;
+				alphaStart[indexParticule] = /*0.006*/0.1;
 				mass[indexParticule] = randomFloat(2, 3);
 				proximity[indexParticule] = randomFloat(1, 2);
 			}
@@ -1130,8 +1139,18 @@ function particuleAnimation()
 		xAttractor = shapeAttractor1[indexParticuleX];
 		yAttractor = shapeAttractor1[indexParticuleY];
 		
+		
 		position[indexParticuleX] = xAttractor + randomFloat(-5, 5);
+		
+		
+		if (indexParticule < COUNT_PARTICLE_SHAPE)
+		{
+		position[indexParticuleY] = yAttractor + randomFloat(-5, 5) +15;
+		}
+		else
+		{
 		position[indexParticuleY] = yAttractor + randomFloat(-5, 5);
+		}
 	}
 	
 	/*function state()
@@ -1303,11 +1322,20 @@ function particuleAnimation()
 			
 			if (indexParticule < COUNT_PARTICLE_SHAPE)
 			{
-				/*if (numberAttractor === 1)
-				{*/
+				if (_stateMediaAnimation === 0)
+				{
 					xAttractor = shapeAttractor1[indexParticuleX];
 					yAttractor = shapeAttractor1[indexParticuleY];
-				/*}
+				}
+				else
+				{
+					xAttractor = shapeAttractor1[indexParticuleX];
+					yAttractor = shapeAttractor1[indexParticuleY] - 50;
+				}
+				
+				
+				
+				/*
 				else if (numberAttractor === 2)
 				{
 					xAttractor = shapeAttractor2[indexParticuleX];
@@ -1441,8 +1469,8 @@ function particuleAnimation()
 			position[indexParticuleY] += velocity[indexParticuleY] * TIME_DELTA;
 			
 			//TELEPORT POSITION
-			hTeleport = H_SCALE * 10;
-			vTeleport = V_SCALE * 10;
+			hTeleport = H_SCALE * 3;
+			vTeleport = V_SCALE * 3;
 			
 			if (position[indexParticuleX] < -hTeleport)
 			{
@@ -1496,8 +1524,16 @@ function particuleAnimation()
 			
 			diameterGradient[indexGradient] = gradientStart[indexParticule] - (gradientStart[indexParticule] * magnitude);
 			
-			colorAlpha[indexRed] = 1 - (0.25 * magnitude);
-			colorAlpha[indexGreen] = 1 - (0.75 * (1 - magnitude));
+			
+		colorAlpha	[indexGreen] = 1 - (1 * magnitude);
+			colorAlpha[indexBlue] = 1 - (1 * (1 - magnitude));
+		//	colorAlpha[indexGreen] = 1 - (0.9 * (1 - magnitude));
+			
+			//colorAlpha[indexGreen] = 1 - (0.2 * magnitude);
+		
+		//colorAlpha[indexRed] = 1 - (0.8 * (1 - magnitude));
+			//colorAlpha[indexGreen] = 1 - (0.05 * magnitude);
+			
 			colorAlpha[indexAlpha] = (alphaStart[indexParticule] - (alphaStart[indexParticule] * 0.5 * magnitude)) * fadeIn;
 		}
 		
@@ -1611,7 +1647,7 @@ function windowResize()
 			//fitTextParentWidthWindowHeight(160, _tagTitleHeader, 30, 24, 90, 0, 90);
 			
 			/*topTag, tag, bottomTag, fontSizeMin, fontSizeMax, letterSpacingMax, lineHeightMax)*/
-			fitTextParentWidthWindowHeight(160, _tagTitleHeader, 290, 24, 90, 0, 90);
+			fitTextParentWidthWindowHeight(160, _tagTitleHeader, 290, 24, 140, 0, 120);
 		}
 		
 		if (_foundTagBack === true)
@@ -1777,6 +1813,8 @@ function interfaceAnimation()
 	let heightTagMediaGallery = [];
 	let transformTagMediaGallery = [];
 	let objectPositionTagImg = [];
+	let blurdeouf = [];
+	let scaledeouf = [];
 	let transformTagButtonGallery = [];
 	//NEW FOR VIDEO
 	let cursorTagButtonGallery = 0;
@@ -1810,7 +1848,8 @@ function interfaceAnimation()
 	let transformTagResponseContact = 0;
 	
 	//VARIABLE TAG//////////////////////////////////////////////////
-	
+	let _translateSmooth2 = 0;
+	let _translateSmooth2previous =0;
 	
 	timePreviousRelative = performance.now();
 	timePreviousAbsolute = performance.now();
@@ -2244,7 +2283,7 @@ function interfaceAnimation()
 			scale = 1;
 		}
 		//else if (_eventScroll < -bottomHeader)
-		else if (_eventScroll < -500)
+		else if (_eventScroll < -300)
 		{
 			opacity = 0;
 			scale = 0.85;
@@ -2252,16 +2291,44 @@ function interfaceAnimation()
 		else
 		{
 			//opacity = 1 + (1 / (bottomHeader / _eventScroll));
-			opacity = 1 + (1 / (500 / _eventScroll));
+			opacity = 1 + (1 / (300 / _eventScroll));
 			//scale = 1 + (0.15 / (bottomHeader / _eventScroll));
-			scale = 1 + (0.15 / (500 / _eventScroll));
+			scale = 1 + (0.15 / (300 / _eventScroll));
 		}
+		//AAA
+		let smoothAll2 = 1 - Math.pow(0.0001, TIME_DELTA);
+		_translateSmooth2 += (_eventScroll - _translateSmooth2) * smoothAll2;
 		
-		smoothAll = 1 - Math.pow(SMOOTH_ALL, TIME_DELTA);
+		let delta = _translateSmooth2previous - _translateSmooth2;
+		_translateSmooth2previous = _translateSmooth2;
+	
+	
+		let deltaPositive = Math.abs(delta);
+		_tagTest.textContent = deltaPositive;
+		let deltainvert = 1/deltaPositive;
+		
+		if (deltainvert < 0.0001)
+		{
+			deltainvert = 0.0001;
+			}
+			if (deltainvert > 0.2)
+		{
+			deltainvert = 0.2;
+			}
+			
+		if (_switchsmooth === false)
+		{
+		smoothAll = 1 - Math.pow(0.01, TIME_DELTA);
+		}
+		else
+		{
+			smoothAll = 1 - Math.pow(0.01, TIME_DELTA);
+			}
+		
 		_translateSmooth += (_eventScroll - _translateSmooth) * smoothAll;
 		opacitySmooth += (opacity - opacitySmooth) * smoothAll;
 		scaleSmooth += (scale - scaleSmooth) * smoothAll;
-		
+		//AAA
 		//_translateSmooth = translateSmooth;
 		
 		//TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG
@@ -2287,8 +2354,10 @@ function interfaceAnimation()
 		for (index = 0; index < _countTagLetter; index++)
 		{
 			//widthPerLetter = bottomHeader / _countTagLetter;
-			widthPerLetter = 500 / _countTagLetter;//VERSION GALLERY ET VERSION PAGE
-			opacityLetter = 1 - (-_translateSmooth / (widthPerLetter + (widthPerLetter * (_countTagLetter - index))));
+		//	widthPerLetter = 300 / _countTagLetter;//VERSION GALLERY ET VERSION PAGE
+		//	opacityLetter = 1 - (-_translateSmooth / (widthPerLetter + (widthPerLetter * (_countTagLetter - index))));
+		
+		opacityLetter = 1 - ((-_translateSmooth/200) / (index+1));
 			
 			if (opacityLetter < 0)
 			{
@@ -2366,7 +2435,7 @@ function interfaceAnimation()
 		if (_foundTagBack === false)
 		{
 			opacityTagOverlayHeader = opacitySmooth;
-			transformTagOverlayHeader = "scale(" + scaleSmooth + ")";
+			//transformTagOverlayHeader = "scale(" + scaleSmooth + ")";
 			
 			opacityTagOvertitleHeader = fadeInLinear;
 			transformTagOvertitleHeader = "translate(" + (-10 * (1 - fadeInQuadratic)) + "px, 0px)";
@@ -2429,6 +2498,12 @@ function interfaceAnimation()
 			}
 			
 			objectPositionTagImg[index] = "50% " + offsetImg + "%";
+			blurdeouf[index] = ((offsetImg-80)*0.7) + "px";
+			scaledeouf[index] = (1.5+(offsetImg/50)*0.5);
+			if (scaledeouf[index] < 1)
+			{
+				scaledeouf[index]=1;
+				}
 		}
 		
 		//TAG FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER
@@ -2628,7 +2703,7 @@ function interfaceAnimation()
 		{
 		    const HREF = _tagMediaGallery[index].getAttribute("href");
 		    
-			_tagMediaGallery[index].style.opacity = opacityTagMediaGallery[index];
+		//	_tagMediaGallery[index].style.opacity = opacityTagMediaGallery[index];
 			//_tagMediaGallery[index].style.opacity = 0;
 			//TO LOW FPS
 			//_tagMediaGallery[index].style.height = heightTagMediaGallery[index];
@@ -2643,6 +2718,12 @@ function interfaceAnimation()
 	        //NEW FOR VIDEO
 			
 			_tagImg[index].style.objectPosition = objectPositionTagImg[index];
+		//	_tagImg[index].style.filter = "blur("+ blurdeouf[index] +")";
+			
+			//_tagImg[index].style.filter = "blur(10px)";
+		//	_tagImg[index].style.transform = "scaleX("+scaledeouf[index]+")";
+	//	_tagImg[index].style.filter = "grayscale(100%) sepia(100%) hue-rotate(195deg) saturate(600%) brightness(95%) contrast(110%)";
+	//	_tagImg[index].style.filter = "grayscale(1)";
 		}
 		
 		for (index = 0; index < _countTagButton; index++)
@@ -2837,7 +2918,7 @@ function interfaceAnimation()
 	        {
 	            for (index = 0; index < _countTagMediaImg; index++)
 	            {
-	                _tagImg[index].src = "image/" + _srcImg[index] + "_800.webp";
+	                _tagImg[index].src = "image/" + _srcImg[index] + "_600.webp";
 	                
 	                if (_tagImg[index].decode)
 	                {
@@ -2865,7 +2946,7 @@ function interfaceAnimation()
 	        {
 	            for (index = 0; index < _countTagMediaImg; index++)
 	            {
-	                _tagImg[index].src = "image/" + _srcImg[index] + "_400.webp";
+	                _tagImg[index].src = "image/" + _srcImg[index] + "_600.webp";
 	                
 	                if (_tagImg[index].decode)
 	                {
